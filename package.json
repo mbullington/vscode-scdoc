@@ -1,0 +1,26 @@
+{
+  "name": "vscode-scdoc",
+  "displayName": "scdoc",
+  "description": "Syntax highlighting and live preview for scdoc",
+  "version": "0.1.0",
+  "publisher": "mbullington-rob",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Programming Languages", "Other"],
+  "activationEvents": ["onLanguage:scdoc", "onCommand:scdoc.openPreview"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [{ "id": "scdoc", "aliases": ["scdoc"], "extensions": [".1.scd", ".2.scd", ".3.scd", ".4.scd", ".5.scd", ".6.scd", ".7.scd", ".8.scd", ".9.scd"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "scdoc", "scopeName": "text.scdoc", "path": "./syntaxes/scdoc.tmLanguage.json" }],
+    "commands": [{ "command": "scdoc.openPreview", "title": "scdoc: Open Preview" }],
+    "configuration": {
+      "title": "scdoc",
+      "properties": {
+        "scdoc.path": { "type": "string", "default": "scdoc" },
+        "scdoc.htmlRenderer": { "type": "string", "enum": ["auto", "mandoc", "groff"], "default": "auto" },
+        "scdoc.preview.autoUpdate": { "type": "boolean", "default": true }
+      }
+    }
+  },
+  "scripts": { "build": "tsc -p ." },
+  "devDependencies": { "@types/node": "^20.14.10", "@types/vscode": "^1.90.0", "typescript": "^5.5.4" }
+}

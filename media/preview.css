@@ -1,0 +1,4 @@
+body { color: var(--vscode-editor-foreground); background: var(--vscode-editor-background); font-family: var(--vscode-editor-font-family); padding: 1rem 1.25rem; line-height: 1.5; }
+pre { white-space: pre-wrap; font-family: var(--vscode-editor-font-family); }
+.notice { opacity: 0.8; }
+.error { color: var(--vscode-errorForeground); }
