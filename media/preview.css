@@ -1,4 +1,16 @@
-body { color: var(--vscode-editor-foreground); background: var(--vscode-editor-background); font-family: var(--vscode-editor-font-family); padding: 1rem 1.25rem; line-height: 1.5; }
-pre { white-space: pre-wrap; font-family: var(--vscode-editor-font-family); }
-.notice { opacity: 0.8; }
-.error { color: var(--vscode-errorForeground); }
+body { font-family: system-ui, sans-serif; padding: 0; margin: 0; background: var(--vscode-editor-background); color: var(--vscode-editor-foreground); }
+main.scdoc-root { max-width: 920px; margin: 0 auto; padding: 24px; line-height: 1.55; }
+header.preamble { border-bottom: 1px solid var(--vscode-panel-border); margin-bottom: 20px; padding-bottom: 12px; }
+header.preamble h1 { margin: 0 0 6px 0; font-size: 1.8rem; }
+header.preamble .section { opacity: .75; margin-left: .25rem; }
+header.preamble .meta { opacity: .75; font-size: .95rem; }
+h2, h3 { margin-top: 1.4em; }
+pre, code { font-family: var(--vscode-editor-font-family, ui-monospace, monospace); }
+pre { background: color-mix(in srgb, var(--vscode-editor-background) 92%, white 8%); padding: 12px; border-radius: 8px; overflow: auto; }
+blockquote { border-left: 3px solid var(--vscode-textBlockQuote-border); margin: 1em 0; padding: .25em 1em; opacity: .95; }
+table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+table.border-all td { border: 1px solid var(--vscode-panel-border); }
+table.border-outer { border: 1px solid var(--vscode-panel-border); }
+td { padding: 8px 10px; vertical-align: top; }
+.error { color: var(--vscode-errorForeground); font-weight: 600; }
+ul, ol { padding-left: 1.6rem; }

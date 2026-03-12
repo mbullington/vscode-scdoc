@@ -1,6 +1,30 @@
 import * as vscode from 'vscode';
-import { execFile } from 'node:child_process';
-function run(bin: string, args: string[], input: string): Promise<{stdout:string;stderr:string}> { return new Promise((resolve, reject) => { const child = execFile(bin, args, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => err ? reject(Object.assign(err, { stdout, stderr })) : resolve({ stdout, stderr })); if (child.stdin) { child.stdin.write(input); child.stdin.end(); } }); }
-function escapeHtml(text: string): string { return text.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]!)); }
-async function renderToHtml(source: string): Promise<string> { const cfg = vscode.workspace.getConfiguration('scdoc'); const scdocPath = cfg.get<string>('scdoc.path', 'scdoc'); const htmlRenderer = cfg.get<string>('scdoc.htmlRenderer', 'auto'); let roff=''; try { roff = (await run(scdocPath, [], source)).stdout; } catch (err: any) { return `<pre class="error">Failed to run scdoc.\n\n${escapeHtml(String(err?.stderr || err?.message || err))}</pre>`; } const renderers = htmlRenderer === 'auto' ? ['mandoc', 'groff'] : [htmlRenderer]; for (const renderer of renderers) { try { if (renderer === 'mandoc') return (await run('mandoc', ['-T','html'], roff)).stdout; if (renderer === 'groff') return (await run('groff', ['-mandoc','-T','html'], roff)).stdout; } catch {} } return `<pre>${escapeHtml(roff)}</pre><p class="notice">Install mandoc or groff for HTML preview.</p>`; }
-export async function openPreviewForActiveEditor(context: vscode.ExtensionContext) { const editor = vscode.window.activeTextEditor; if (!editor) return; const panel = vscode.window.createWebviewPanel('scdocPreview', `Preview: ${editor.document.fileName.split('/').pop()}`, vscode.ViewColumn.Beside, { enableScripts: false }); const cssUri = panel.webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'preview.css')); let timer: NodeJS.Timeout | undefined; const render = async () => { const html = await renderToHtml(editor.document.getText()); panel.webview.html = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${panel.webview.cspSource}; img-src ${panel.webview.cspSource} data:;"><link rel="stylesheet" href="${cssUri}"></head><body>${html}</body></html>`; }; const schedule = () => { if (timer) clearTimeout(timer); timer = setTimeout(() => { void render(); }, 150); }; await render(); const auto = vscode.workspace.getConfiguration('scdoc').get<boolean>('scdoc.preview.autoUpdate', true); const sub = auto ? vscode.workspace.onDidChangeTextDocument((ev) => { if (ev.document === editor.document) schedule(); }) : { dispose() {} }; panel.onDidDispose(() => { if (timer) clearTimeout(timer); sub.dispose(); }); }
+import { renderScdocToHtml } from './scdocRenderer';
+
+export async function openPreviewForActiveEditor(context: vscode.ExtensionContext) {
+  const editor = vscode.window.activeTextEditor;
+  if (!editor) return;
+  const panel = vscode.window.createWebviewPanel(
+    'scdocPreview',
+    `Preview: ${editor.document.fileName.split('/').pop()}`,
+    vscode.ViewColumn.Beside,
+    { enableScripts: false }
+  );
+  const cssUri = panel.webview.asWebviewUri(vscode.Uri.joinPath(context.extensionUri, 'media', 'preview.css'));
+  let timer: NodeJS.Timeout | undefined;
+  const render = async () => {
+    const rendered = renderScdocToHtml(editor.document.getText())
+      .replace('<head>', `<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${panel.webview.cspSource}; img-src ${panel.webview.cspSource} data:;"><link rel="stylesheet" href="${cssUri}">`);
+    panel.webview.html = rendered;
+  };
+  const schedule = () => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { void render(); }, 100);
+  };
+  await render();
+  const auto = vscode.workspace.getConfiguration('scdoc').get<boolean>('scdoc.preview.autoUpdate', true);
+  const sub = auto ? vscode.workspace.onDidChangeTextDocument((ev) => {
+    if (ev.document === editor.document) schedule();
+  }) : { dispose() {} };
+  panel.onDidDispose(() => { if (timer) clearTimeout(timer); sub.dispose(); });
+}

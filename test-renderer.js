@@ -1,0 +1,22 @@
+const { renderScdocToHtml } = require('./dist/scdocRenderer.js');
+function ok(name, cond) { if (!cond) throw new Error(name); console.log('ok', name); }
+let html;
+html = renderScdocToHtml('test(1)\n\n# NAME\n\nhello *world* and _you_\n');
+ok('preamble', html.includes('test') && html.includes('(1)'));
+ok('heading', html.includes('<h2 id="name">NAME</h2>'));
+ok('bold', html.includes('<strong>world</strong>'));
+ok('em', html.includes('<em>you</em>'));
+html = renderScdocToHtml('test(1)\n\n- one\n- two\n\t- child\n');
+ok('unordered list', html.includes('<ul>') && html.includes('<li>child</li>'));
+html = renderScdocToHtml('test(1)\n\n. one\n. two\n');
+ok('ordered list', html.includes('<ol>'));
+html = renderScdocToHtml('test(1)\n\n\\```\n_this_ is literal\n\\```\n');
+ok('literal block', html.includes('<pre><code>_this_ is literal</code></pre>'));
+html = renderScdocToHtml('test(1)\n\n[[ *Foo*\n:- _Bar_\n|  Baz\n:  Quux\n');
+ok('table', html.includes('<table'));
+ok('table bold', html.includes('<strong>Foo</strong>'));
+ok('table em', html.includes('<em>Bar</em>'));
+html = renderScdocToHtml('test(1)\n\n; comment\n\nBody\n');
+ok('comment removed', !html.includes('comment'));
+ok('body kept', html.includes('<p>Body</p>'));
+console.log('all renderer checks passed');
