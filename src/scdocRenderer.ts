@@ -242,5 +242,5 @@ export function renderScdocToHtml(source: string): string {
   }
   flushAll();
   if (inCode) flushCode(code, out);
-  return `<!doctype html><html><body><main class="scdoc-root"><div class="document-title" hidden>${escapeHtml(title)}</div>${out.join('\n')}</main></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body><main class="scdoc-root"><div class="document-title" hidden>${escapeHtml(title)}</div>${out.join('\n')}</main></body></html>`;
 }

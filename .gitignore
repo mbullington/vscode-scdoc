@@ -1,4 +1,21 @@
+# Based on GitHub's Node + VisualStudioCode gitignore templates
 node_modules/
-*.vsix
+dist/
+coverage/
 .vscode-test/
+*.vsix
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.DS_Store
+
+# VS Code workspace files (allow useful shared config if added later)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/*.code-snippets

@@ -2,8 +2,8 @@
   "name": "vscode-scdoc",
   "displayName": "scdoc",
   "description": "Syntax highlighting and live preview for scdoc",
-  "version": "0.1.0",
-  "publisher": "mbullington-rob",
+  "version": "0.1.1",
+  "publisher": "mbullington-helper",
   "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
@@ -67,12 +67,23 @@
   },
   "scripts": {
     "build": "tsc -p .",
-    "vscode:prepublish": "npm run build"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "npm run build && npm run test && npx @vscode/vsce package",
+    "vscode:prepublish": "npm run build && npm run test"
   },
   "devDependencies": {
     "@types/node": "^20.14.10",
     "@types/vscode": "^1.90.0",
     "typescript": "^5.5.4",
-    "vsce": "^2.15.0"
+    "vitest": "^2.1.8",
+    "@vscode/vsce": "^2.30.0"
+  },
+  "overrides": {
+    "cheerio": "1.0.0-rc.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mbullington-helper/vscode-scdoc.git"
   }
 }
