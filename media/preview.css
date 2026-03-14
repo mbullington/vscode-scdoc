@@ -14,3 +14,6 @@ table.border-outer { border: 1px solid var(--vscode-panel-border); }
 td { padding: 8px 10px; vertical-align: top; }
 .error { color: var(--vscode-errorForeground); font-weight: 600; }
 ul, ol { padding-left: 1.6rem; }
+
+.indent-block { margin: 0.75em 0 0.75em 1.25rem; }
+.error-list { margin: 1rem 0; display: grid; gap: 0.4rem; }

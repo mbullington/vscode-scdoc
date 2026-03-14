@@ -84,6 +84,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mbullington-helper/vscode-scdoc.git"
+    "url": "git+https://github.com/mbullington/vscode-scdoc.git"
   }
 }
